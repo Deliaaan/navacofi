@@ -4,7 +4,8 @@ import { useState } from "react";
 import { Doto, Moirai_One, Jersey_10, Krona_One } from "next/font/google";
 import RecommendedTicker from './components/sidebar/RecommendedTicker'
 import DrinkMenu from './components/mainMenu/DrinkMenu'
-import { DRINKS, DRINKS_BY_CATEGORY, DrinkType, Category } from './components/Drinks'
+import DrinkDisplay from './components/mainMenu/DrinkDisplay'
+import { DRINKS_BY_CATEGORY, DrinkType, Category } from './components/Drinks'
 
 const doto = Doto({ subsets: ["latin"] });
 const moirai = Moirai_One({ weight: "400" });
@@ -20,9 +21,6 @@ export default function Home() {
     caliente: DRINKS_BY_CATEGORY.caliente[0],
     fria: DRINKS_BY_CATEGORY.fria[0],
   })
-
-  const selectedDrink = selections[category]
-  const drink = selectedDrink ? DRINKS[selectedDrink] : null
 
   const toggleCategory = () => {
     setCategory((prev) => (prev === 'caliente' ? 'fria' : 'caliente'))
@@ -97,27 +95,8 @@ export default function Home() {
               onSelect={(d) => setSelections((s) => ({ ...s, caliente: d }))}
             />
 
-            {category === 'caliente' && drink && (
-              <>
-                <div id="canvas">
-                  <video
-                    key={drink.video}
-                    src={drink.video}
-                    autoPlay
-                    loop
-                    muted
-                    playsInline
-                    className="w-full h-full object-cover"
-                  />
-                </div>
-                <div className="flex flex-col text-cream text-lg mt-4">
-                  <p className="font-bold text-2xl">Descripción:</p>
-                  <p>{drink.description}</p>
-                  <p>______________________________</p>
-                  <p className="font-bold text-2xl">Dulzor:</p>
-                  <p>{drink.dulzor}</p>
-                </div>
-              </>
+            {category === 'caliente' && selections.caliente && (
+              <DrinkDisplay drinkKey={selections.caliente} />
             )}
           </div>
 
@@ -160,27 +139,8 @@ export default function Home() {
               onSelect={(d) => setSelections((s) => ({ ...s, fria: d }))}
             />
 
-            {category === 'fria' && drink && (
-              <>
-                <div id="canvas">
-                  <video
-                    key={drink.video}
-                    src={drink.video}
-                    autoPlay
-                    loop
-                    muted
-                    playsInline
-                    className="w-full h-full object-cover"
-                  />
-                </div>
-                <div className="flex flex-col text-cream text-lg mt-4">
-                  <p className="font-bold text-2xl">Descripción:</p>
-                  <p>{drink.description}</p>
-                  <p>______________________________</p>
-                  <p className="font-bold text-2xl">Dulzor:</p>
-                  <p>{drink.dulzor}</p>
-                </div>
-              </>
+            {category === 'fria' && selections.fria && (
+              <DrinkDisplay drinkKey={selections.fria} />
             )}
           </div>
         </div>
