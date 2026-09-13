@@ -3,7 +3,9 @@
 
 import { AnimatePresence, motion } from 'framer-motion'
 import { DRINKS, DrinkType } from '../Drinks'
+import DrinkAnnotations from './DrinkAnnotations'
 import Typewriter from './Typewriter'
+import CalibrationHelper from '@/app/helpers/CalibrationHelper'
 
 export default function DrinkDisplay({ drinkKey }: { drinkKey: DrinkType }) {
   const drink = DRINKS[drinkKey]
@@ -18,7 +20,7 @@ export default function DrinkDisplay({ drinkKey }: { drinkKey: DrinkType }) {
           exit={{ opacity: 0, scale: 0 }}
           transition={{ duration: 0.3, ease: 'easeInOut' }}
         >
-          <div id="canvas" className="w-[300px] h-[300px] shrink-0 overflow-hidden mx-auto">
+          <div id="canvas" className="w-[300px] h-[300px] shrink-0 mx-auto">
             <video
               src={drink.video}
               autoPlay
@@ -27,13 +29,14 @@ export default function DrinkDisplay({ drinkKey }: { drinkKey: DrinkType }) {
               playsInline
               className="w-full h-full object-cover"
             />
+            <DrinkAnnotations annotations={drink.annotations} />
           </div>
         </motion.div>
       </AnimatePresence>
 
       <div className="flex flex-col text-cream text-lg mt-4 min-h-[180px]">
         <p className="font-bold text-2xl">Descripción:</p>
-        <p><Typewriter text={drink.description} speed={20} /></p>
+        <p>{drink.description}</p>
         <p>______________________________</p>
         <p className="font-bold text-2xl">Dulzor:</p>
         <p>{drink.dulzor}</p>
