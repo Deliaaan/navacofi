@@ -29,6 +29,7 @@ function WebpGif({ frames, alt }: { frames: readonly [string, string]; alt: stri
 
   if (hasError) {
     return (
+      
       <div className="w-full h-full flex items-center justify-center border border-cream/30 rounded-lg text-cream/60 text-sm text-center px-4">
         Imagen próximamente
       </div>

@@ -68,7 +68,7 @@ export const DRINKS = {
   // bebidas frías
   icedLatte: {
     label: 'Iced Latte',
-    frames: ['/cafegifs/icedLatte/IcedLatte1.png', '/cafegifs/icedLatte/IcedLatte2.png'] as const,
+    frames: ['/cafegifs/icedLatte/icedLatte1.png', '/cafegifs/icedLatte/icedLatte2.png'] as const,
     dulzor: '■ ■ ■ □ □',
     description: 'Versión fría del latte clásico, servido con hielo y jarabe de azucar morena.',
     category: 'fria',

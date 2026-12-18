@@ -79,8 +79,8 @@ export default function Home() {
                 <div
                   className="bg-cream w-7 h-7 sm:w-8 sm:h-8 scale-150"
                   style={{
-                    WebkitMaskImage: `url(${assetUrl('/img/ice.svg')})`,
-                    maskImage: `url(${assetUrl('/img/ice.svg')})`,
+                    WebkitMaskImage: `url(${assetUrl('/img/arrow.svg')})`,
+                    maskImage: `url(${assetUrl('/img/arrow.svg')})`,
                     WebkitMaskRepeat: 'no-repeat',
                     maskRepeat: 'no-repeat',
                     WebkitMaskSize: 'contain',
