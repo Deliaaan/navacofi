@@ -74,7 +74,7 @@ export const DRINKS = {
     category: 'fria',
     annotations: [] as Annotation[],
   },
-  icedMocha: {
+  icedMoka: {
     label: 'Iced Moka',
     frames: ['/cafegifs/icedMoka/icedMoka1.png', '/cafegifs/icedMoka/icedMoka2.png'] as const,
     dulzor: '■ ■ ■ □ □',
@@ -84,7 +84,7 @@ export const DRINKS = {
   },
   coldBrew: {
     label: 'Cold Brew',
-    frames: ['/cafegifs/coldBrew/coldBrew1.png', '/cafegifs/coldBrew/coldBrew2.png'] as const,
+    frames: ['/cafegifs/coldbrew/coldBrew1.png', '/cafegifs/coldbrew/coldBrew2.png'] as const,
     dulzor: '□ □ □ □ □',
     description: 'Café infusionado en frío durante al menos 24hrs, servido con hielo. Cambia dependiendo la temporada y esta sujeto a disponibilidad.',
     category: 'fria',
