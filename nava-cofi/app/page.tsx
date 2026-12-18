@@ -6,6 +6,8 @@ import RecommendedTicker from './components/sidebar/RecommendedTicker'
 import DrinkMenu from './components/mainMenu/DrinkMenu'
 import DrinkDisplay from './components/mainMenu/DrinkDisplay'
 import { DRINKS_BY_CATEGORY, DrinkType, Category } from './components/Drinks'
+const BASE_PATH = process.env.NODE_ENV === "production" ? "/navacofi" : "";
+const assetUrl = (path: string) => `${BASE_PATH}${path}`;
 
 const doto = Doto({ subsets: ["latin"] });
 const moirai = Moirai_One({ weight: "400" });
@@ -66,8 +68,8 @@ export default function Home() {
                 <div
                   className="bg-cream w-7 h-7 sm:w-8 sm:h-8 scale-125"
                   style={{
-                    WebkitMaskImage: 'url(/img/ice.svg)',
-                    maskImage: 'url(/img/ice.svg)',
+                    WebkitMaskImage: `url(${assetUrl('/img/ice.svg')})`,
+                    maskImage: `url(${assetUrl('/img/ice.svg')})`,
                     WebkitMaskRepeat: 'no-repeat',
                     maskRepeat: 'no-repeat',
                     WebkitMaskSize: 'contain',
@@ -77,8 +79,8 @@ export default function Home() {
                 <div
                   className="bg-cream w-7 h-7 sm:w-8 sm:h-8 scale-150"
                   style={{
-                    WebkitMaskImage: 'url(/img/arrow.svg)',
-                    maskImage: 'url(/img/arrow.svg)',
+                    WebkitMaskImage: `url(${assetUrl('/img/ice.svg')})`,
+                    maskImage: `url(${assetUrl('/img/ice.svg')})`,
                     WebkitMaskRepeat: 'no-repeat',
                     maskRepeat: 'no-repeat',
                     WebkitMaskSize: 'contain',
@@ -110,8 +112,8 @@ export default function Home() {
                 <div
                   className="bg-cream w-7 h-7 sm:w-8 sm:h-8 scale-125"
                   style={{
-                    WebkitMaskImage: 'url(/img/fire.svg)',
-                    maskImage: 'url(/img/fire.svg)',
+                    WebkitMaskImage: `url(${assetUrl('/img/fire.svg')})`,
+                    maskImage: `url(${assetUrl('/img/fire.svg')})`,
                     WebkitMaskRepeat: 'no-repeat',
                     maskRepeat: 'no-repeat',
                     WebkitMaskSize: 'contain',
@@ -121,8 +123,8 @@ export default function Home() {
                 <div
                   className="bg-cream w-7 h-7 sm:w-8 sm:h-8 scale-150 rotate-180"
                   style={{
-                    WebkitMaskImage: 'url(/img/arrow.svg)',
-                    maskImage: 'url(/img/arrow.svg)',
+                    WebkitMaskImage: `url(${assetUrl('/img/arrow.svg')})`,
+                    maskImage: `url(${assetUrl('/img/arrow.svg')})`,
                     WebkitMaskRepeat: 'no-repeat',
                     maskRepeat: 'no-repeat',
                     WebkitMaskSize: 'contain',
