@@ -25,3 +25,8 @@ from {
 .ticker-track {
     animation: ticker-scroll 20s linear infinite;
 }
+
+html,
+body {
+  touch-action: manipulation;
+}

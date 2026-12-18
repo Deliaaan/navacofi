@@ -27,45 +27,44 @@ export default function Home() {
   }
 
   return (
-    <div className={`min-h-screen flex bg-cofi-green text-black ${category === 'fria' ? 'theme-fria' : ''}`}>
-      <aside className="w-18 shrink-0 border-r border-black flex flex-col justify-between p-1 bg-cream">
-        <div className="flex flex-col gap-6 items-center">
-          <div className={`text-cofi-green text-xl leading-tight font-bold ${doto.className}`}>
+    <div className={`min-h-dvh flex bg-cofi-green text-black ${category === 'fria' ? 'theme-fria' : ''}`}>
+      <aside className="fixed top-0 left-0 z-20 w-14 sm:w-18 h-dvh border-r border-black flex flex-col items-center p-1 bg-cream">
+        <div className="flex flex-col gap-3 sm:gap-5 items-center shrink-0 pt-1">
+          <div className={`text-cofi-green text-base sm:text-xl leading-tight font-bold text-center ${doto.className}`}>
             Nava
             <br />
             Cofi
           </div>
-          <h1 className={`text-6xl leading-[0.85] tracking-tight font-normal text-menu-black ${moirai.className}`}>
+          <h1 className={`text-5xl sm:text-6xl leading-[0.82] tracking-tight font-normal text-menu-black ${moirai.className}`}>
             {"MENU".split("").map((letter, i) => (
               <span key={i} className="block">{letter}</span>
             ))}
           </h1>
         </div>
 
-        <div className="flex flex-col items-center gap-4">
-          <RecommendedTicker />
-          <span className={`[writing-mode:vertical-rl] rotate-180 text-3xl font-bold text-cofi-green p-3 ${jersey10.className}`}>
-            Favoritos:
-          </span>
-        </div>
+        <RecommendedTicker />
+
+        <span className={`[writing-mode:vertical-rl] rotate-180 text-2xl sm:text-3xl font-bold text-cofi-green py-2 px-1 sm:p-3 shrink-0 ${jersey10.className}`}>
+          Favoritos:
+        </span>
       </aside>
 
-      <main className="flex-1 overflow-hidden relative">
+      <main className="flex-1 ml-14 sm:ml-18 overflow-hidden relative">
         <div
           className={`flex w-[200%] transition-transform duration-500 ease-in-out ${
             category === 'fria' ? '-translate-x-1/2' : 'translate-x-0'
           }`}
         >
           {/* Panel Calientes */}
-          <div className="w-1/2 shrink-0 p-4">
-            <div className="flex flex-row justify-between text-cream items-center gap-1 mb-8">
+          <div className="w-1/2 shrink-0 min-h-dvh p-4 flex flex-col">
+            <div className="flex flex-row justify-between text-cream items-center gap-2 mb-4 sm:mb-6">
               <div className={`flex flex-row items-center justify-start ${kronaOne.className}`}>
-                <h1 className="text-2xl">Bebidas <br /> Calientes</h1>
+                <h1 className="text-2xl leading-tight">Bebidas <br /> Calientes</h1>
               </div>
 
-              <button onClick={toggleCategory} className="flex flex-row items-center justify-end">
+              <button onClick={toggleCategory} className="flex flex-row items-center justify-end gap-1 shrink-0" aria-label="Cambiar a bebidas frías">
                 <div
-                  className="bg-cream w-8 h-8 scale-140"
+                  className="bg-cream w-7 h-7 sm:w-8 sm:h-8 scale-125"
                   style={{
                     WebkitMaskImage: 'url(/img/ice.svg)',
                     maskImage: 'url(/img/ice.svg)',
@@ -76,7 +75,7 @@ export default function Home() {
                   }}
                 />
                 <div
-                  className="bg-cream w-8 h-8 scale-200"
+                  className="bg-cream w-7 h-7 sm:w-8 sm:h-8 scale-150"
                   style={{
                     WebkitMaskImage: 'url(/img/arrow.svg)',
                     maskImage: 'url(/img/arrow.svg)',
@@ -101,15 +100,15 @@ export default function Home() {
           </div>
 
           {/* Panel Frías */}
-          <div className="w-1/2 shrink-0 p-4">
-            <div className="flex flex-row justify-between text-cream items-center gap-1 mb-8">
+          <div className="w-1/2 shrink-0 min-h-dvh p-4 flex flex-col">
+            <div className="flex flex-row justify-between text-cream items-center gap-2 mb-4 sm:mb-6">
               <div className={`flex flex-row items-center justify-start ${kronaOne.className}`}>
-                <h1 className="text-2xl">Bebidas <br /> Frías</h1>
+                <h1 className="text-2xl leading-tight">Bebidas <br /> Frías</h1>
               </div>
 
-              <button onClick={toggleCategory} className="flex flex-row items-center justify-end">
+              <button onClick={toggleCategory} className="flex flex-row items-center justify-end gap-1 shrink-0" aria-label="Cambiar a bebidas calientes">
                 <div
-                  className="bg-cream w-8 h-8 scale-140"
+                  className="bg-cream w-7 h-7 sm:w-8 sm:h-8 scale-125"
                   style={{
                     WebkitMaskImage: 'url(/img/fire.svg)',
                     maskImage: 'url(/img/fire.svg)',
@@ -120,7 +119,7 @@ export default function Home() {
                   }}
                 />
                 <div
-                  className="bg-cream w-8 h-8 scale-200 rotate-180"
+                  className="bg-cream w-7 h-7 sm:w-8 sm:h-8 scale-150 rotate-180"
                   style={{
                     WebkitMaskImage: 'url(/img/arrow.svg)',
                     maskImage: 'url(/img/arrow.svg)',

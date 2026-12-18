@@ -13,7 +13,7 @@ export default function DrinkButton({
   return (
     <button
       onClick={onSelect}
-      className={`text-2xl transition-colors rounded-4xl w-fit p-3 h-fit item-center ${
+      className={`text-[1.5rem] sm:text-3xl transition-colors rounded-full w-fit px-5 py-3 sm:px-6 sm:py-3.5 h-fit items-center ${
         isActive
           ? 'bg-cream text-cofi-green'
           : 'bg-cofi-green text-cream'

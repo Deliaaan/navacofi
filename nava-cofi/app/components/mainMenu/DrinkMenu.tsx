@@ -20,7 +20,7 @@ export default function DrinkMenu({
   }
 
   return (
-    <div className="flex flex-wrap gap-1">
+    <div className="flex flex-wrap gap-1.5 sm:gap-2 mb-2 sm:mb-4">
       {items.map((key) => (
         <DrinkButton
           key={key}
