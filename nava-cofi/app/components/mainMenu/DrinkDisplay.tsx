@@ -6,6 +6,7 @@ import Image from 'next/image'
 import { AnimatePresence, motion } from 'framer-motion'
 import { DRINKS, DrinkType } from '../Drinks'
 import DrinkAnnotations from './DrinkAnnotations'
+import Typewriter from './Typewriter'
 
 const FRAME_INTERVAL_MS = 450
 const BASE_PATH = process.env.NODE_ENV === 'production' ? '/navacofi' : ''
@@ -94,8 +95,8 @@ export default function DrinkDisplay({ drinkKey }: { drinkKey: DrinkType }) {
   const drink = DRINKS[drinkKey]
 
   return (
-    <div className="flex-1 flex flex-col justify-between gap-4">
-      <div className="flex-1 flex items-center justify-center">
+    <div className="flex-1 min-h-0 flex flex-col justify-between gap-3">
+      <div className="flex-1 min-h-[220px] w-full flex">
         <AnimatePresence mode="wait">
           <motion.div
             key={drinkKey}
@@ -103,9 +104,9 @@ export default function DrinkDisplay({ drinkKey }: { drinkKey: DrinkType }) {
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0 }}
             transition={{ duration: 0.3, ease: 'easeInOut' }}
-            className="w-full flex justify-center"
+            className="w-full h-full flex items-center justify-center"
           >
-            <div id="canvas" className="relative w-full max-w-[340px] h-[320px] sm:max-w-[400px] sm:h-[380px] mx-auto">
+            <div id="canvas" className="relative w-full h-full max-w-[340px] sm:max-w-[400px] max-h-[380px] mx-auto">
               <WebpGif key={drinkKey} frames={drink.frames} alt={drink.label} />
               {/* <DrinkAnnotations annotations={drink.annotations} /> */}
             </div>
@@ -115,7 +116,9 @@ export default function DrinkDisplay({ drinkKey }: { drinkKey: DrinkType }) {
 
       <div className="flex flex-col text-cream text-lg pb-2">
         <p className="font-bold text-2xl">Descripción:</p>
-        <p>{drink.description}</p>
+        <p>
+          <Typewriter key={drinkKey} text={drink.description} />
+        </p>
         <hr className="border-cream/50 my-2.5" />
         <p className="font-bold text-2xl">Dulzor:</p>
         <p>{drink.dulzor}</p>

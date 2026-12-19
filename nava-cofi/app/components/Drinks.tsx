@@ -15,7 +15,7 @@ export type Annotation = {
 export const DRINKS = {
   latte: {
     label: 'Latte',
-    frames: ['/cafegifs/latte/latte1.png', '/cafegifs/latte/latte2.png'] as const,
+    frames: ['public/cafegifs/latte/latte1.png', 'public/cafegifs/latte/latte2.png'] as const,
     dulzor: '■ ■ □ □ □',
     description: 'Bebida cremosa, suave y naturalmente dulce. Se prepara con una proporcion 1:2 (un shot de espresso por dos de leche).',
     category: 'caliente',
@@ -27,7 +27,7 @@ export const DRINKS = {
   },
   flatWhite: {
     label: 'Flat White',
-    frames: ['/cafegifs/flat/Flat1.png', '/cafegifs/flat/Flat2.png'] as const,
+    frames: ['public/cafegifs/flat/Flat1.png', 'public/cafegifs/flat/Flat2.png'] as const,
     dulzor: '■ □ □ □ □',
     description: 'Intenso sabor de café con textura sedosa en la leche. Proporcion 1 cafe : 1 leche',
     category: 'caliente',
@@ -35,7 +35,7 @@ export const DRINKS = {
   },
   capuchino: {
     label: 'Capuchino',
-    frames: ['/cafegifs/capuchino/Capuchino1.png', '/cafegifs/capuchino/Capuchino2.png'] as const,
+    frames: ['public/cafegifs/capuchino/Capuchino1.png', 'public/cafegifs/capuchino/Capuchino2.png'] as const,
     dulzor: '■ ■ □ □ □',
     description: 'Clasica bebida con leche espumosa y un toque de canela en polvo.',
     category: 'caliente',
@@ -43,7 +43,7 @@ export const DRINKS = {
   },
   moka: {
     label: 'Moka',
-    frames: ['/cafegifs/moka/moka1.png', '/cafegifs/moka/moka2.png'] as const,
+    frames: ['public/cafegifs/moka/moka1.png', 'public/cafegifs/moka/moka2.png'] as const,
     dulzor: '■ ■ ■ □ □',
     description: 'Cafe, chocolate y expresso mezclados para un sabor dulce y rico.',
     category: 'caliente',
@@ -51,7 +51,7 @@ export const DRINKS = {
   },
   latteEspanol: {
     label: 'Latte Español',
-    frames: ['/cafegifs/latteEspanol/latteEspanol1.png', '/cafegifs/latteEspanol/latteEspanol2.png'] as const,
+    frames: ['public/cafegifs/latteEspanol/latteEspanol1.png', 'public/cafegifs/latteEspanol/latteEspanol2.png'] as const,
     dulzor: '■ ■ ■ ■ ■',
     description: 'Café cremoso con un toque de leche condensada. Uno de los favoritos si te gusta lo dulce.',
     category: 'caliente',
@@ -59,7 +59,7 @@ export const DRINKS = {
   },
   americano: {
     label: 'Americano',
-    frames: ['/cafegifs/americano/americano1.png', '/cafegifs/americano/americano2.png'] as const,
+    frames: ['public/cafegifs/americano/americano1.png', 'public/cafegifs/americano/americano2.png'] as const,
     dulzor: '■ □ □ □ □',
     description: 'Shot de expresso con agua caliente. Proximanente disponible con metodos de filtrado.',
     category: 'caliente',
@@ -68,7 +68,7 @@ export const DRINKS = {
   // bebidas frías
   icedLatte: {
     label: 'Iced Latte',
-    frames: ['/cafegifs/icedLatte/icedLatte1.png', '/cafegifs/icedLatte/icedLatte2.png'] as const,
+    frames: ['public/cafegifs/icedLatte/icedLatte1.png', 'public/cafegifs/icedLatte/icedLatte2.png'] as const,
     dulzor: '■ ■ ■ □ □',
     description: 'Versión fría del latte clásico, servido con hielo y jarabe de azucar morena.',
     category: 'fria',
@@ -76,7 +76,7 @@ export const DRINKS = {
   },
   icedMoka: {
     label: 'Iced Moka',
-    frames: ['/cafegifs/icedMoka/icedMoka1.png', '/cafegifs/icedMoka/icedMoka2.png'] as const,
+    frames: ['public/cafegifs/icedMoka/icedMoka1.png', 'public/cafegifs/icedMoka/icedMoka2.png'] as const,
     dulzor: '■ ■ ■ □ □',
     description: 'Versión fría del moka, servido con hielo y jarabe de chocolate.',
     category: 'fria',
@@ -84,7 +84,7 @@ export const DRINKS = {
   },
   coldBrew: {
     label: 'Cold Brew',
-    frames: ['/cafegifs/coldbrew/coldBrew1.png', '/cafegifs/coldbrew/coldBrew2.png'] as const,
+    frames: ['public/cafegifs/coldbrew/coldBrew1.png', 'public/cafegifs/coldbrew/coldBrew2.png'] as const,
     dulzor: '□ □ □ □ □',
     description: 'Café infusionado en frío durante al menos 24hrs, servido con hielo. Cambia dependiendo la temporada y esta sujeto a disponibilidad.',
     category: 'fria',

@@ -7,12 +7,14 @@ export default function Typewriter({ text, speed = 20 }: { text: string; speed?:
   const [displayed, setDisplayed] = useState('')
 
   useEffect(() => {
-    setDisplayed('')
     let i = 0
     const interval = setInterval(() => {
-      i++
       setDisplayed(text.slice(0, i))
-      if (i >= text.length) clearInterval(interval)
+      if (i >= text.length) {
+        clearInterval(interval)
+        return
+      }
+      i++
     }, speed)
 
     return () => clearInterval(interval)
@@ -21,9 +23,14 @@ export default function Typewriter({ text, speed = 20 }: { text: string; speed?:
   const isDone = displayed.length === text.length
 
   return (
-    <span>
-      {displayed}
-      {!isDone && <span className="animate-pulse">▍</span>}
+    <span className="relative block">
+      <span className="invisible" aria-hidden="true">
+        {text}
+      </span>
+      <span className="absolute inset-0">
+        {displayed}
+        {!isDone && <span className="animate-pulse">▍</span>}
+      </span>
     </span>
   )
 }
