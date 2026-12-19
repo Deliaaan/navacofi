@@ -15,7 +15,7 @@ export type Annotation = {
 export const DRINKS = {
   latte: {
     label: 'Latte',
-    frames: ['/cafegifs/latte/Latte1.webp', '/cafegifs/latte/Latte2.webp'] as const,
+    frames: ['/cafegifs/latte/latte1.png', '/cafegifs/latte/latte2.png'] as const,
     dulzor: '■ ■ □ □ □',
     description: 'Bebida cremosa, suave y naturalmente dulce. Se prepara con una proporcion 1:2 (un shot de espresso por dos de leche).',
     category: 'caliente',

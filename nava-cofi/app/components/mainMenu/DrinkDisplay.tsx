@@ -16,46 +16,76 @@ function withBasePath(src: string) {
 }
 
 function WebpGif({ frames, alt }: { frames: readonly [string, string]; alt: string }) {
-  const [frameIndex, setFrameIndex] = useState(0)
-  const [hasError, setHasError] = useState(false)
+  const [frameIndex, setFrameIndex] = useState<0 | 1>(0)
+  const [preloadSecond, setPreloadSecond] = useState(false)
+  const [frameErrors, setFrameErrors] = useState<[boolean, boolean]>([false, false])
 
   useEffect(() => {
+    setFrameIndex(0)
+    setPreloadSecond(false)
+    setFrameErrors([false, false])
+  }, [frames])
+
+  useEffect(() => {
+    if (!preloadSecond) return
+
     const id = window.setInterval(() => {
       setFrameIndex((prev) => (prev === 0 ? 1 : 0))
     }, FRAME_INTERVAL_MS)
 
     return () => window.clearInterval(id)
-  }, [])
+  }, [preloadSecond])
 
-  if (hasError) {
+  const markError = (index: 0 | 1) => {
+    setFrameErrors((prev) => {
+      const next: [boolean, boolean] = [...prev] as [boolean, boolean]
+      next[index] = true
+      return next
+    })
+  }
+
+  if (frameErrors[0] && frameErrors[1]) {
     return (
-      
       <div className="w-full h-full flex items-center justify-center border border-cream/30 rounded-lg text-cream/60 text-sm text-center px-4">
         Imagen próximamente
       </div>
     )
   }
 
+  const firstSrc = withBasePath(frames[0])
+  const secondSrc = withBasePath(frames[1])
+
   return (
     <div className="relative w-full h-full">
-      {frames.map((src, index) => {
-        const resolvedSrc = withBasePath(src)
-        return (
-          <Image
-            key={src}
-            src={resolvedSrc}
-            alt={alt}
-            fill
-            sizes="(max-width: 640px) 340px, 400px"
-            priority
-            unoptimized
-            onError={() => setHasError(true)}
-            className={`object-contain ${
-              frameIndex === index ? 'opacity-100' : 'opacity-0'
-            }`}
-          />
-        )
-      })}
+      {!frameErrors[0] && (
+        <Image
+          key={firstSrc}
+          src={firstSrc}
+          alt={alt}
+          fill
+          sizes="(max-width: 640px) 340px, 400px"
+          priority
+          unoptimized
+          onLoad={() => {
+            window.setTimeout(() => setPreloadSecond(true), FRAME_INTERVAL_MS * 2)
+          }}
+          onError={() => markError(0)}
+          className={`object-contain ${frameIndex === 0 ? 'opacity-100' : 'opacity-0'}`}
+        />
+      )}
+
+      {preloadSecond && !frameErrors[1] && (
+        <Image
+          key={secondSrc}
+          src={secondSrc}
+          alt={alt}
+          fill
+          sizes="(max-width: 640px) 340px, 400px"
+          unoptimized
+          onError={() => markError(1)}
+          className={`object-contain ${frameIndex === 1 ? 'opacity-100' : 'opacity-0'}`}
+        />
+      )}
     </div>
   )
 }
